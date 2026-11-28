@@ -291,7 +291,7 @@ gerechter.
 
 <figure>
 
-<video autoplay muted loop> <source src="/img/blog/obsidian-timelapse.mp4"
+<video autoplay muted loop> <source src="/video/obsidian-timelapse.mp4"
 type="video/mp4"> </video>
 
 <figcaption>
