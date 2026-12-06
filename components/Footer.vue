@@ -27,7 +27,7 @@
       <span class="flex items-center gap-1">
         Check out code on
         <a
-          href="https://github.com/Fabinatix97/fabi-online"
+          href="https://github.com/fabinatix/fabi-online"
           target="_blank"
           rel="noopener noreferrer"
           class="flex items-center text-[var(--primary)] hover:text-[var(--primaryhover)]"

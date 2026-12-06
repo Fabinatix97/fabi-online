@@ -55,7 +55,7 @@
             </li>
             <li>
               <a
-                href="https://github.com/Fabinatix97"
+                href="https://github.com/fabinatix"
                 rel="noopener noreferrer"
                 target="_blank"
                 title="Folge mir auf GitHub"

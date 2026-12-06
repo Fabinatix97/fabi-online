@@ -2,7 +2,7 @@ export const projects = [
   {
     name: 'f1-bet',
     image: '/img/about/f1-bet.png',
-    link: 'https://github.com/Fabinatix97/f1-bet',
+    link: 'https://github.com/fabinatix/f1-bet',
     technologies: ['Vue', 'TypeScript', 'Vite', 'Tailwindcss', 'Express', 'Docker', 'Kubernetes'],
     description:
       'Spaßprojekt für Formel-1-Wetten. Enthält Main Bets (z. B. Champion), Side Bets (diverse Sonderwetten) und eine Auswertungsansicht mit Chart.js-Visualisierungen. Full-Stack mit Vue-Frontend und Express-Backend.',
@@ -18,7 +18,7 @@ export const projects = [
   {
     name: 'VueDoList',
     image: '/img/about/vuedo.png',
-    link: 'https://github.com/Fabinatix97/vuedolist',
+    link: 'https://github.com/fabinatix/vuedolist',
     technologies: ['Vue.js', 'TypeScript', 'Spring Boot', 'Maven', 'PostgreSQL', 'Docker'],
     description:
       'Full-Stack-ToDo-Anwendung bestehend aus einem Vue.js-Frontend und einem Spring-Boot-Backend. Die Anwendung bietet eine schlanke und minimalistische Benutzeroberfläche zur Verwaltung von ToDo-Listen und ToDos sowie eine saubere RESTful API mit PostgreSQL-Datenbank und Docker-Unterstützung.',
@@ -26,7 +26,7 @@ export const projects = [
   {
     name: 'fabi-online',
     image: '/img/about/fabionline.png',
-    link: 'https://github.com/Fabinatix97/fabi-online',
+    link: 'https://github.com/fabinatix/fabi-online',
     technologies: ['Nuxt', 'Javascript', 'Tailwindcss'],
     description:
       'Selbstentwickelte Website als Ablöse für meinen alten Wordpress-Blog. Die Basis bietet Nuxt, ein Vue.js Framework, das Flexibilität und moderne Features liefert.',

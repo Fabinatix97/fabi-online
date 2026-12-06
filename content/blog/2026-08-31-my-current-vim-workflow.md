@@ -216,7 +216,7 @@ nachvollziehbar ist, welcher Befehl gerade ausgeführt wurde.
 Daneben kümmert sich mein Setup um LSP, Autovervollständigung, Formatierung,
 Linting und Debugging. Meine vollständige Konfiguration liegt öffentlich in
 meinen
-[Dotfiles](https://github.com/Fabinatix97/dotfiles/tree/main/nvim/.config/nvim){:target="_blank"}.
+[Dotfiles](https://github.com/fabinatix/dotfiles/tree/main/nvim/.config/nvim){:target="_blank"}.
 Sie verändert sich weiterhin regelmäßig. Gerade das ist einer der Gründe,
 weshalb ich meine Lua-Kenntnisse ausbauen möchte: Ich will die Konfiguration
 nicht nur aus Beispielen zusammensetzen, sondern besser verstehen und gezielter

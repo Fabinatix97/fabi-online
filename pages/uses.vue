@@ -15,13 +15,13 @@
       </li>
       <li>
         IDE: Neovim mit
-        <NuxtLink to="https://github.com/Fabinatix97/dotfiles/tree/main/nvim/.config/nvim"
+        <NuxtLink to="https://github.com/fabinatix/dotfiles/tree/main/nvim/.config/nvim"
           >diesen Einstellungen</NuxtLink
         >
       </li>
       <li>
         IDE (hin und wieder): VSCode mit
-        <NuxtLink to="https://gist.github.com/Fabinatix97/f52c41a20eea701a82829bb8ce005223"
+        <NuxtLink to="https://gist.github.com/fabinatix/f52c41a20eea701a82829bb8ce005223"
           >minimalen Einstellungen</NuxtLink
         >
       </li>
@@ -39,7 +39,7 @@
       </li>
       <li>
         Alles weitere ist in meinem
-        <NuxtLink to="https://github.com/Fabinatix97/dotfiles">Dotfiles-Repo</NuxtLink> zu finden
+        <NuxtLink to="https://github.com/fabinatix/dotfiles">Dotfiles-Repo</NuxtLink> zu finden
       </li>
     </ul>
 

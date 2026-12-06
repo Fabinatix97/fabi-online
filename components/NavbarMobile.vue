@@ -125,7 +125,7 @@
           </div>
           <div>
             <a
-              href="https://github.com/Fabinatix97"
+              href="https://github.com/fabinatix"
               class="transition-all duration-300 hover:text-[var(--primaryhover)]"
               title="Folge mir auf GitHub"
               target="_blank"
