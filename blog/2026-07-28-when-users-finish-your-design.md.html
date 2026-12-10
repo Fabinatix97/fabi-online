@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.11" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="dcterms.date" content="2026-07-31" />
+  <title>When Users Finish Your Design</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="article-style.css" />
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">When Users Finish Your Design</h1>
+<p class="date">2026-07-31</p>
+</header>
+<p>A few weeks ago, YouTube recommended a video that I haven’t been able
+to stop thinking about: Kate Canales’ TED Talk on the <a
+href="https://www.youtube.com/watch?v=5CvlKCBrPHI">unexpected brilliance
+of makeshift signs</a>{:target=“_blank”}. She shows photos of signs
+someone put up because the original design wasn’t intuitive enough.
+“Push then pull.” “This is a light switch.” “Use other door.” Small
+corrections to reality, often attached with tape.</p>
+<figure>
+<img src="./img/makeshift-signs.png"
+title="Makeshift signs on a light switch and a door"
+alt="Images from Kate Canales’ talk" />
+<figcaption aria-hidden="true">Images from Kate Canales’
+talk</figcaption>
+</figure>
+<p>Kate, a designer and professor, sees more than bad design in these
+signs. She sees people stepping in to fix what didn’t work in the
+original design — and she calls the people who made the signs designers,
+too. When I watched the talk, it felt strangely familiar. I’d noticed
+signs like these months earlier, right where my own work meets the
+people who use it.</p>
+<h2 id="my-work">My work</h2>
+<p>I work as a software developer for the City of Munich. My team and I
+build and maintain the <a
+href="https://github.com/it-at-m/eappointment">software for online
+aappointments</a>. Residents can easily book appointments through <a
+href="https://stadt.muenchen.de/buergerservice/terminvereinbarung.html">muenchen.de</a>,
+but some services can — or must — also be booked in person. In those
+cases, people use a kiosk terminal: a touchscreen and ticket printer
+where they can take a number without having booked online. Call displays
+in the waiting areas show which numbers are being called.</p>
+<p>So far, so good.</p>
+<p>At least on paper. As a developer, you mostly see how the software is
+used through tickets, logs, and feature requests — not by being in the
+waiting room yourself. Our customers (in addition to residents) are
+departments within the largest municipal administration in Germany.
+There’s a hierarchy between someone’s frustration at the counter and the
+ticket that reaches our backlog, and a lot can get filtered out along
+the way. Earlier this year, our team resolved to spend time observing
+how the software is actually used at different customer sites and where
+people run into trouble. When we visited a few departments a couple of
+months ago, we saw something that never appeared in a ticket: signs
+everywhere.</p>
+<p>Here are a few of my personal highlights:</p>
+<h2 id="sign-1">Sign 1</h2>
+<figure>
+<img src="./img/sign-example-1.jpg"
+title="Sign on the kiosk: Press once and wait for your number to print"
+alt="You can practically feel the frustration." />
+<figcaption aria-hidden="true">You can practically feel the
+frustration.</figcaption>
+</figure>
+<p>A clear, unmistakable message in a commanding tone: click the service
+you want once, and only once. Our test devices had taught us that
+printing takes a few seconds. Someone using the kiosk for the first time
+might be a little less patient. To us, this sign was a prompt to add
+feedback to the interface to show that the ticket number is being
+printed.</p>
+<h2 id="sign-2">Sign 2</h2>
+<p>How about this one?</p>
+<figure>
+<img src="./img/sign-example-2.jpg"
+title="Bilingual information about death certificates at a ticket machine"
+alt="The English translation was missing, so this sign steps in." />
+<figcaption aria-hidden="true">The English translation was missing, so
+this sign steps in.</figcaption>
+</figure>
+<p>This one seems to be about showing the available service in English.
+Our software supports multiple languages, but nobody had told us that
+this location needed English. If we hadn’t visited in person, we might
+never have found out. The person who made the sign also seems to have
+put a lot more effort into matching the official branding.</p>
+<h2 id="sign-3">Sign 3</h2>
+<p>Here’s another example that’s almost a user guide:</p>
+<figure>
+<img src="./img/sign-example-3.jpg"
+title="Sign at a ticket machine: If you already have an appointment, do not take another number"
+alt="The sign compensates for what our design failed to communicate." />
+<figcaption aria-hidden="true">The sign compensates for what our design
+failed to communicate.</figcaption>
+</figure>
+<p>The purpose of this sign is to stop people with an existing online
+appointment from printing an additional waiting-room ticket. Otherwise,
+they’d end up with two appointments. This was another situation that had
+never occurred to our team. We assumed it was obvious that people who’d
+booked online wouldn’t take a second ticket in person.</p>
+<h2 id="one-more">One more</h2>
+<p>Finally, here’s a snapshot that has nothing to do with our software
+but makes it clear that signs are a common sight in public offices.</p>
+<figure>
+<img src="./img/sign-example-4.jpg"
+title="Several printed notices at a vehicle registration office counter"
+alt="Several printed notices at a vehicle registration office counter" />
+<figcaption aria-hidden="true">Several printed notices at a vehicle
+registration office counter</figcaption>
+</figure>
+<h2 id="the-realization">The realization</h2>
+<p>For someone like me, who builds software for the public, makeshift
+signs aren’t just “lovely, human problem-solving,” as Kate calls them.
+They’re the most honest bug reports you’ll ever get — if you’re willing
+to go on site, observe, and talk to the people there.</p>
+<p>A few things really stayed with me:</p>
+<ol type="1">
+<li><p><strong>Signs are symptoms, not causes.</strong> A note on the
+wall is almost never a sign that people are “too stupid.” It’s an
+unmistakable indication that the software or process isn’t intuitive at
+that point.</p></li>
+<li><p><strong>The developer’s logic rarely survives the waiting
+room.</strong> When we’re building software, we think in terms of system
+states, data records, and clean click paths. People at a government
+office are dealing with stress, time pressure, and uncertainty. The most
+logical flow is no use if it isn’t understood in the real
+world.</p></li>
+<li><p><strong>The real design work often happens on site.</strong>
+People in the service offices can’t wait for the next software release
+to solve their problems. They fix them immediately — with a laminator,
+tape, and a marker. In that sense, these signs are free, highly valid
+prototypes.</p></li>
+</ol>
+<h2 id="what-now">What now?</h2>
+<p>Kate starts her talk intending to collect examples of bad design, but
+comes away with a different realization: to her, the signs are evidence
+that we still need each other in the real world to figure out even the
+simplest things (“Do I push or pull this door?”). Someone took the time
+to leave a note to make things a little easier for the next person. I
+love that thought, but as someone who actually writes the software
+behind these signs, it isn’t quite enough for me. I can’t be satisfied
+with people on site patching our gaps with tape.</p>
+<p>What’s changed for us since then is pretty simple: we get out of the
+office more often. An afternoon in a waiting room tells us more about
+our software than a quarter full of tickets. The signs weren’t an
+accusation; they were more like an invitation. Someone had taken the
+trouble to describe a problem so clearly that a piece of paper and some
+tape could solve it. The least we can do is read that description and
+make sure no sign is needed next time.</p>
+</body>
+</html>

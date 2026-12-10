@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.11" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="dcterms.date" content="2025-06-07" />
+  <title>Secure Git Authentication with Personal Access Tokens: A Practical Guide</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+  <link rel="stylesheet" href="article-style.css" />
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Secure Git Authentication with Personal Access Tokens:
+A Practical Guide</h1>
+<p class="date">2025-06-07</p>
+</header>
+<p>Personal access tokens are a pain point for many developers. They’re
+often seen as a necessary evil — another step in the workflow that takes
+time and can lead to security problems if handled incorrectly. Still,
+they’re essential for secure access to Git repositories and APIs, and
+are a safer, more flexible alternative to passwords.</p>
+<p>The good news is that setting them up doesn’t have to be complicated!
+In this guide, I’ll show you how to configure and manage Git personal
+access tokens (PATs) securely and efficiently, without the headache.</p>
+<h2 id="creating-a-token">Creating a token</h2>
+<p>This guide focuses on GitLab and GitHub, the two most popular Git
+hosting platforms. Both make it quick and easy to generate personal
+access tokens.</p>
+<blockquote>
+<p>If you already know how to create PATs, feel free to skip this
+section.</p>
+</blockquote>
+<p>::HeadingWithIcon{icon=“mdi:gitlab” level=“3”} GitLab ::</p>
+<ol type="1">
+<li>Click your profile picture and choose <strong>Edit
+profile</strong>.</li>
+<li>Click <strong>Access tokens</strong> in the left-hand sidebar.</li>
+<li>Click <strong>Add new token</strong>.</li>
+<li>In addition to <strong>Token name</strong>, <strong>Token
+description</strong>, and <strong>Expiration date</strong>, pay special
+attention to the <strong>Scopes</strong> you select (more on that <a
+href="https://docs.gitlab.com/user/profile/personal_access_tokens/#personal-access-token-scopes">here</a>).
+Choose only what you need; for most people,
+<code>write_repository</code> should be enough.</li>
+<li>Click <strong>Create personal access token</strong> and save the
+token somewhere secure, such as a password manager.</li>
+</ol>
+<p>For more detailed information, see <a
+href="https://docs.gitlab.com/user/profile/personal_access_tokens/">the
+GitLab documentation</a>.</p>
+<h3 id="github">GitHub</h3>
+<ol type="1">
+<li>Click your profile picture and choose
+<strong>Settings</strong>.</li>
+<li>Click <strong>Developer settings</strong> in the left-hand
+sidebar.</li>
+<li>Click <strong>Personal access tokens</strong> in the sidebar. You
+can choose between a <strong>Fine-grained token</strong> and a
+<strong>Classic token</strong>. GitHub recommends using fine-grained
+tokens whenever possible, so that’s what we’ll focus on here.</li>
+<li><strong>Token name</strong>, <strong>Description</strong>,
+<strong>Resource owner</strong>, and <strong>Expiration</strong> are
+self-explanatory. Under <strong>Repository access</strong>, you can
+choose which repositories the token can access. Only select the ones you
+actually need. For example, I create a separate token for each
+repository, which means choosing <strong>Only select
+repositories</strong>.</li>
+<li>Under <strong>Permissions</strong>, you can configure the actual
+access rights. The <a
+href="https://en.wikipedia.org/wiki/Principle_of_least_privilege">principle
+of least privilege</a> applies here, too. For ordinary development work,
+the following settings should be enough:
+<ul>
+<li>Repository permissions: Contents → Read and write</li>
+<li>Repository permissions: Metadata → Read-only</li>
+</ul></li>
+</ol>
+<p>For more detailed information, see <a
+href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens">GitHub’s
+documentation</a>.</p>
+<h2 id="what-not-to-do">What not to do</h2>
+<p>Now that the preliminaries are out of the way, let’s use the token
+for local development. Many documentation pages and discussion threads
+recommend doing something like this:</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># For GitHub</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://<span class="op">&lt;</span>username<span class="op">&gt;</span>:<span class="op">&lt;</span>personal_token<span class="op">&gt;</span>@github.com/USERNAME/REPO.git</span></code></pre></div>
+<p>Or, if you’ve already cloned the repository using a username and
+password and want to add a token afterward:</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># For GitHub</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> remote set-url origin https://<span class="op">&lt;</span>username<span class="op">&gt;</span>:<span class="op">&lt;</span>personal_token<span class="op">&gt;</span>@github.com/USERNAME/REPO.git</span></code></pre></div>
+<p>On closer inspection, both methods have a major drawback: the token
+is stored in plain text (!) in your local Git configuration file,
+<code>.git/config</code>. It may also end up in shell history or
+scripts, where it can easily be read. If you also keep your other
+passwords in a plain <code>.txt</code> file, this may be just the method
+for you — but everyone else should avoid it.</p>
+<p>A better approach is to store the token securely. Luckily, Git has
+built-in support for <a
+href="https://git-scm.com/doc/credential-helpers">credential
+helpers</a>, which store credentials, including PATs, in your system’s
+secure credential store. A popular and recommended option is <a
+href="https://github.com/git-ecosystem/git-credential-manager">Git
+Credential Manager (GCM)</a>. It comes bundled with <strong>Git for
+Windows</strong>, and can be installed separately on other operating
+systems. GCM stores credentials securely:</p>
+<ul>
+<li>on Windows, in Windows Credential Manager;</li>
+<li>on macOS, in Keychain;</li>
+<li>on Linux, in the relevant Secret Service (such as GNOME
+Keyring).</li>
+</ul>
+<p>Here’s what you need to know and how to set up GCM for your
+system.</p>
+<h2 id="windows">Windows</h2>
+<p>Open Git Bash and run the following commands one after the other:</p>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config <span class="at">--global</span> credential.helper manager</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config <span class="at">--global</span> credential.useHttpPath true</span></code></pre></div>
+<p><strong>A couple of notes:</strong> If you’re using an older version
+of Git (earlier than 2.39), replace <code>manager</code> with
+<code>manager-core</code> in the first command. The second command tells
+Git to consider not only the domain (such as GitHub) but also the full
+HTTP path of the repository URL when storing and retrieving credentials.
+This is especially useful if you use several repositories with similar
+URLs on the same domain, because it helps Git match each set of
+credentials to the right repository.</p>
+<p>That’s it. The first time you access a remote repository (for
+example, with <code>git push</code> or <code>git pull</code>), Windows
+Credential Manager will display a login window where you can enter your
+credentials. They’ll then be stored securely and used automatically next
+time, so you only need to enter them once.</p>
+<h2 id="wsl">WSL</h2>
+<p>The process is very similar in WSL. The only difference is that you
+need to specify the full path to the GCM executable as the
+<code>credential.helper</code>. Open your WSL terminal and run these
+commands one after the other:</p>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config <span class="at">--global</span> credential.helper <span class="st">&quot;/mnt/c/Program\ Files/Git/mingw64/bin/git-credential-manager.exe&quot;</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config <span class="at">--global</span> credential.useHttpPath true</span></code></pre></div>
+<h2 id="linux">Linux</h2>
+<p>First, download the <a
+href="https://github.com/git-ecosystem/git-credential-manager/releases/latest">latest
+Git Credential Manager tarball</a> from the official GitHub repository
+(for example, <code>gcm-linux_amd64.&lt;version&gt;.tar.gz</code> for
+64-bit Linux). Then open a terminal and run the following commands one
+after the other:</p>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tar</span> <span class="at">-xvf</span> <span class="op">&lt;</span>path-to-tarball<span class="op">&gt;</span> -C /usr/local/bin</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="ex">git-credential-manager</span> configure</span></code></pre></div>
+<p>Next, apply a few configuration settings:</p>
+<div class="sourceCode" id="cb6"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config <span class="at">--global</span> credential.credentialStore secretservice</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config <span class="at">--global</span> credential.useHttpPath true</span></code></pre></div>
+<p><strong>A couple of notes:</strong> The first command tells GCM to
+store your credentials in the active Secret Service (such as GNOME
+Keyring). If you’d like to learn more about Secret Service and keyrings,
+I recommend <a
+href="https://itnext.io/what-is-linux-keyring-gnome-keyring-secret-service-and-d-bus-349df9411e67">this
+article</a>. The second command tells Git to consider not only the
+domain (such as GitHub) but also the full HTTP path of the repository
+URL when storing and retrieving credentials. This is especially useful
+if you use several repositories with similar URLs on the same domain,
+because it helps Git match each set of credentials to the right
+repository.</p>
+<p>That’s it. The first time you access a remote repository (for
+example, with <code>git push</code> or <code>git pull</code>), a
+suitable login window will appear so you can enter your personal access
+token. It will then be stored securely and used automatically next
+time.</p>
+<figure>
+<img src="./img/pat-dialogs.png"
+         alt="Git Credential Manager login dialogs for a username, password, and access token">
+<figcaption>
+The first time an action requires authentication, Git Credential Manager
+opens a login dialog for the remote repository. You can enter a username
+and password or an access token.
+</figcaption>
+</figure>
+<h2 id="conclusion">Conclusion</h2>
+<p>As you can see, using Git access tokens securely isn’t complicated.
+Git Credential Manager lets you store and manage your tokens without
+leaving them in plain text in configuration files or shell history. That
+saves time and significantly improves the security of your development
+environment.</p>
+</body>
+</html>

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.11" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="dcterms.date" content="2026-09-30" />
+  <title>How to Never Forget a Useful Command Again</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+  <link rel="stylesheet" href="article-style.css" />
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">How to Never Forget a Useful Command Again</h1>
+<p class="date">2026-09-30</p>
+</header>
+<p>Has this ever happened to you? At some point in the past, you ran
+into a specific problem and solved it with a particular shell command.
+Maybe it took you a long trial-and-error process to figure that command
+out. You search your command history with Ctrl+r, only to find that the
+command has scrolled too far back (beyond the history limit), or that
+you recently reinstalled your system and all your old commands are
+gone.</p>
+<p>That ends now. In this article, I’ll show you how to make sure you
+never lose a useful command again.</p>
+<h2 id="fuzzy-finder">Fuzzy finder</h2>
+<p>Before we begin, I recommend installing a fuzzy finder for the
+command line. It makes it much easier to search through your past
+commands, especially when you only have a fuzzy recollection of the one
+you’re looking for.</p>
+<p>There are plenty of command-line fuzzy finders out there. I use a
+tool called <code>fzf</code> and highly recommend it. Most Linux
+distributions include <code>fzf</code> in their package manager
+(<code>apt</code>, <code>dnf</code>, and so on). To get it running on
+Windows or macOS, or to build it from source, see the <a
+href="https://github.com/junegunn/fzf#installation">detailed
+installation guide</a>.</p>
+<p>Once <code>fzf</code> is installed, you just need to integrate it
+with your shell. If you use <a
+href="https://www.gnu.org/software/bash/">GNU Bash</a>, add this line to
+your <code>~/.bashrc</code>:</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">eval</span> <span class="st">&quot;</span><span class="va">$(</span><span class="ex">fzf</span> <span class="at">--bash</span><span class="va">)</span><span class="st">&quot;</span></span></code></pre></div>
+<p>After reloading your shell (for example, with
+<code>source ~/.bashrc</code>), <code>fzf</code> should work. Test it by
+pressing Ctrl+r while your cursor is on the command line. You should see
+something like this:</p>
+<figure>
+<img src="./img/fzf-initial.jpg" title="fzf in action"
+alt="fzf in action" />
+<figcaption aria-hidden="true">fzf in action</figcaption>
+</figure>
+<h2 id="save-your-favorites">Save your favorites</h2>
+<p>Now create a new file in your home directory to act as a kind of
+bookmark list for your commands. I’ll call it
+<code>~/.bash_favorites</code>. Whenever you come across a command that
+might be useful again in the future, add it to this file. You don’t have
+to do it immediately. Sometimes it takes a few days to realize how
+useful a command was. As long as your history is configured to keep
+enough entries, you should be able to find the command quickly. To test
+things out, let’s add this one to the file:</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Search recursively for warnings and errors, ignoring Git directories</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-RInE</span> <span class="at">--exclude-dir</span><span class="op">=</span>.git <span class="st">&#39;ERROR|WARN&#39;</span> .</span></code></pre></div>
+<p>It’s a good idea to add a short comment above each command explaining
+what it does. That’s especially helpful for a command like this one: it
+searches the current directory recursively for <code>ERROR</code> or
+<code>WARN</code>, ignores <code>.git</code> directories, and also
+prints filenames and line numbers. That way, you’ll still understand
+what the command does and why it uses each option when you come back to
+it later.</p>
+<h2 id="combine-history-and-favorites">Combine history and
+favorites</h2>
+<p>Now it’s time to make your carefully chosen commands easy to find.
+Add the following below the first <code>eval</code> statement in your
+<code>~/.bashrc</code>:</p>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">__fzf_history_with_favorites__()</span> <span class="kw">{</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="bu">local</span> <span class="va">selected</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    <span class="va">selected</span><span class="op">=</span><span class="va">$(</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>        <span class="kw">{</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>            <span class="bu">history</span> <span class="kw">|</span> <span class="fu">tac</span> <span class="kw">|</span> <span class="fu">sed</span> <span class="at">-E</span> <span class="st">&#39;s/^ +[0-9]+ +//&#39;</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>            <span class="fu">grep</span> <span class="at">-vE</span> <span class="st">&#39;^[[:space:]]*(#|$)&#39;</span> <span class="st">&quot;</span><span class="va">$HOME</span><span class="st">/.bash_favorites&quot;</span> <span class="dv">2</span><span class="op">&gt;</span>/dev/null</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>        <span class="kw">}</span> <span class="kw">|</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>            <span class="fu">awk</span> <span class="st">&#39;!seen[$0]++&#39;</span> <span class="kw">|</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>            <span class="ex">fzf</span> <span class="at">--no-preview</span> <span class="at">--query</span> <span class="st">&quot;</span><span class="va">$READLINE_LINE</span><span class="st">&quot;</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>    <span class="va">)</span> <span class="kw">||</span> <span class="cf">return</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>    <span class="va">READLINE_LINE</span><span class="op">=</span><span class="va">$selected</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>    <span class="va">READLINE_POINT</span><span class="op">=</span><span class="va">${</span><span class="op">#</span><span class="va">READLINE_LINE}</span></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="kw">}</span></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a><span class="bu">bind</span> <span class="at">-x</span> <span class="st">&#39;&quot;\C-r&quot;: __fzf_history_with_favorites__&#39;</span></span></code></pre></div>
+<p>The <code>__fzf_history_with_favorites__</code> function combines
+your command history with the entries in <code>~/.bash_favorites</code>.
+It removes blank lines and comments from the favorites file and
+deduplicates entries across both sources. Then it passes the list to
+<code>fzf</code>. From now on, pressing Ctrl+r lets you search both your
+history and your favorites with the fuzzy finder (don’t forget to source
+your <code>.bashrc</code>). You should now see the <code>grep</code>
+command from our example among the <code>fzf</code> suggestions.</p>
+<h2 id="configure-your-history-properly">Configure your history
+properly</h2>
+<p>Before I forget, check how your command history is configured. It’s
+often limited to 1,000 or even just 500 entries by default. Back when
+Linux was new, storage was limited, so command history was kept small,
+too. Storage isn’t a limiting factor anymore. Here’s how I’ve configured
+my history:</p>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="va">HISTCONTROL</span><span class="op">=</span>erasedups</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="va">HISTFILESIZE</span><span class="op">=</span>5000</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="va">HISTSIZE</span><span class="op">=</span>5000</span></code></pre></div>
+<p>The <code>erasedups</code> setting prevents commands that are already
+in your history from being saved again.</p>
+<h2 id="keep-it-in-a-git-repository">Keep it in a Git repository</h2>
+<p>You might be wondering: why not just increase the history limit to a
+million? The main reason is that your history is fragile. If your
+operating system suddenly fails and your files become inaccessible or
+get deleted, your history is probably gone, too. Think of your command
+history as being like your browser’s search history. Every now and then,
+that gets cleared as well.</p>
+<p>To make sure you don’t lose your command favorites, you can track
+them in a Git repository and symlink them with a tool like <a
+href="https://www.gnu.org/software/stow/">GNU Stow</a>. Here’s one way
+to do it:</p>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Set up the Git repository</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> ~/personal_setup/bash_favorites</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/personal_setup</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> init <span class="at">-b</span> main</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Move the existing favorites file into the right directory</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="fu">mv</span> ~/.bash_favorites ~/personal_setup/bash_favorites/</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Track the favorites file</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add bash_favorites/.bash_favorites</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">&quot;Add bash favorites&quot;</span></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Symlink the favorites file into your home directory</span></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a><span class="ex">stow</span> bash_favorites</span></code></pre></div>
+<p>You can then back up the repository on a Git hosting service of your
+choice (for example, with <code>git remote add origin ...</code> and
+<code>git push -u origin main</code>). Depending on how sensitive the
+commands in <code>~/.bash_favorites</code> are, you should use a private
+repository: shell commands can contain passwords, tokens, or other
+confidential information.</p>
+<h2 id="tldr">tl;dr</h2>
+<p><code>fzf</code> turns your shell history into a convenient,
+searchable command library. You can also save especially useful
+commands, with short comments, in <code>~/.bash_favorites</code> and
+search them alongside your history with Ctrl+r. A larger history limit
+keeps commands around longer, while a Git repository preserves your
+favorites even if you switch systems or lose data. With very little
+effort, you can build a personal command-line reference that will be
+there when you need it.</p>
+</body>
+</html>

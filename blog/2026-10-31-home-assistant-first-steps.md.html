@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.11" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="dcterms.date" content="2026-10-31" />
+  <title>Your Home Is Smarter Than You Think</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="article-style.css" />
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Your Home Is Smarter Than You Think</h1>
+<p class="date">2026-10-31</p>
+</header>
+<p>For a long time, I thought smart homes were only for people with
+modern houses that had been designed to be “smart” from the start. I
+also assumed that setting one up would take a lot of time and money, and
+that I’d need a bunch of different apps to control everything. Those
+assumptions probably came from buying a “smart” Philips LED strip for
+about €40 back in July 2025 and finding that I could only control it
+with the Hue app. To connect it to Google Assistant or Amazon Alexa, I’d
+have had to spend another €45 or so on the Philips Hue Bridge. I was too
+stingy for that — fortunately, as it turned out.</p>
+<p>That changed earlier this month when I started digging into my
+FRITZ!Box. I learned that you can set up DNS filters to block things
+like ads.<a href="#fn1" class="footnote-ref" id="fnref1"
+role="doc-noteref"><sup>1</sup></a> While I was exploring, I happened to
+notice the “Smart Home” section in the FRITZ!Box interface.<a
+href="#fn2" class="footnote-ref" id="fnref2"
+role="doc-noteref"><sup>2</sup></a> It didn’t take long to find the
+option for pairing Zigbee devices. The word “Zigbee” rang a bell. Hadn’t
+I heard it somewhere before? I climbed up to our attic to check the
+packaging for the LED strip (yes, I’m one of those people who keep
+boxes). And there it was, in black and white: Zigbee.</p>
+<figure>
+<img src="./img/hue-zigbee.jpg" title="Hue packaging"
+alt="Hue is Zigbee-compatible!" />
+<figcaption aria-hidden="true">Hue is Zigbee-compatible!</figcaption>
+</figure>
+<p>Three ChatGPT prompts later, I’d added the LED strip to my home
+network through the FRITZ!Box interface. That was a real wow moment for
+me. I could now switch the lights on and off using the FRITZ!App Smart
+Home. To my surprise, it was much faster than the Hue app. With Hue, I
+always had to wait several seconds after opening the app before I could
+control the lights. Bye-bye, Hue app!</p>
+<figure>
+<img src="./img/fritzbox-zigbee.png"
+title="Zigbee through the FRITZ!Box"
+alt="Zigbee through the FRITZ!Box" />
+<figcaption aria-hidden="true">Zigbee through the FRITZ!Box</figcaption>
+</figure>
+<p>I soon found out that I could also create simple automations through
+the FRITZ!Box. Since I’d attached the LED strip to the back of my desk,
+my first idea was to turn it on or off depending on whether my PC was
+on. Unfortunately, the online status of a device on the home network —
+in this case, my PC — wasn’t available as a trigger for a routine. And
+the options for useful automations were pretty limited otherwise,
+too.</p>
+<p>That wasn’t a big deal, though. A little research led me to Home
+Assistant,<a href="#fn3" class="footnote-ref" id="fnref3"
+role="doc-noteref"><sup>3</sup></a> and wow… I was blown away. The
+possibilities for automation seemed almost endless. There was so much to
+explore and try out.</p>
+<p>What surprised me most was that Home Assistant had already discovered
+a whole range of integrations on its own. Integrations are software
+components that let Home Assistant connect to other software and
+platforms.<a href="#fn4" class="footnote-ref" id="fnref4"
+role="doc-noteref"><sup>4</sup></a> For example, Home Assistant found my
+printer automatically through its “Internet Printing Protocol (IPP)”
+integration.</p>
+<p>It also found my electric toothbrush and digital bathroom scale
+through their respective integrations — without me having to lift a
+finger.</p>
+<figure>
+<img src="./img/home-assistant-toothbrush.png"
+         alt="Toothbrush in Home Assistant">
+<figcaption>
+My toothbrush alone has nine real-time sensors, covering everything from
+battery level and brushing mode to how much pressure I apply while
+brushing.
+</figcaption>
+</figure>
+<p>And that’s the main thing I’ve learned on my Home Assistant journey
+so far: your home is often smarter than you think. And with Home
+Assistant, <em>I</em> have full control over <em>my</em> devices — not
+the manufacturer, whose cloud service I might even have to pay for. So
+what are you waiting for? Grab a Raspberry Pi and see what Home
+Assistant finds in your home!</p>
+<section id="footnotes" class="footnotes footnotes-end-of-document"
+role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn1"><p>Thanks to <a
+href="https://youtu.be/2wV86EHBGpY?si=FGZ7mNsySWbpb7vQ&amp;t=232">heise
+and c’t for the inspiration</a>.<a href="#fnref1" class="footnote-back"
+role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>Your FRITZ!Box needs to be running FRITZ!OS 7.50 or
+later to show Zigbee devices in its interface (see the <a
+href="https://fritz.com/apps/service/zigbee/4088_Zigbee-FAQ">FAQ</a>). A
+comprehensive list of FRITZ!Box devices and their latest FRITZ!OS
+versions is <a
+href="https://fritz.com/pages/status-produktunterstuetzung">available
+here</a>. You can find a list of all Zigbee devices supported by FRITZ!
+<a href="https://fritz.com/pages/zigbee">here</a>.<a href="#fnref2"
+class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p><a href="https://www.home-assistant.io/">Home
+Assistant</a> is now <em>the</em> standard for local, cross-brand
+smart-home automation. If you’d like to get started, I highly recommend
+<a href="https://youtu.be/VJqUzFei8-o">this video</a> — it helped me a
+lot.<a href="#fnref3" class="footnote-back"
+role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p>You can learn more about Home Assistant’s concepts and
+its initially unfamiliar terminology <a
+href="https://www.home-assistant.io/getting-started/concepts-terminology">here</a>.<a
+href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+</body>
+</html>
