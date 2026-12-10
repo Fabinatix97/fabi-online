@@ -1,0 +1,14 @@
+body {
+    background-color: #282828;
+    color: white;
+    font-family: "Lucida Console", "Courier New", monospace;
+}
+
+a {
+    color: #BB9AF7;
+}
+
+footer {
+    margin-top: 5rem;
+    text-align: center;
+}
