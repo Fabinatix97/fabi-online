@@ -159,8 +159,6 @@ And here's a book recommendation for anyone who wants to learn more:
 - [_Burn: New Research Blows the Lid Off How We Really Burn Calories, Lose Weight,
   and Stay Healthy_](https://www.goodreads.com/book/show/54734969-burn)
 
----
-
 [^1]: Pontzer, H., Durazo-Arvizu, R., Dugas, L. R., Plange-Rhule, J., Bovet,
 P., Forrester, T. E., Lambert, E. V., Cooper, R. S., Schoeller, D. A., & Luke,
 A. (2016). Constrained Total Energy Expenditure and Metabolic Adaptation to

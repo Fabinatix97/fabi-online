@@ -245,17 +245,15 @@ advantage: they can overlap and their boundaries aren't rigid. These loose
 associations are much closer to the way our brains store and link information.
 
 <figure>
-
-<video autoplay muted loop> <source src="/video/obsidian-timelapse.mp4"
-type="video/mp4"> </video>
-
+<video autoplay muted loop>
+    <source src="./video/obsidian-timelapse.mp4" type="video/mp4">
+</video>
 <figcaption>
 The growth of my own Obsidian notes over time. The dots (nodes) are notes, and
 the lines (edges) are links between them. The larger a node, the more links it
 has. At first there were many isolated notes (orphans), but over time they
 connected into a large network of knowledge.
 </figcaption>
-
 </figure>
 
 Another benefit of the bottom-up approach is that it makes notes easier to
