@@ -8,7 +8,7 @@ tags:
   - 'aviation'
   - 'pros-cons'
   - 'single-pilot-cockpit'
-coverImage: '/img/blog/vintage-plane.jpg'
+coverImage: './img/vintage-plane.jpg'
 ---
 
 I've been putting off this question for a while: in an age of increasing

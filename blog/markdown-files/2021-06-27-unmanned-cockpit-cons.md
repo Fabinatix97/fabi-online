@@ -8,7 +8,7 @@ tags:
   - 'aviation'
   - 'pros-cons'
   - 'single-pilot-cockpit'
-coverImage: '/img/blog/airline-cockpit.jpg'
+coverImage: './img/airline-cockpit.jpg'
 ---
 
 It's 2036. It's seven o'clock on a Monday morning, and I've just passed through

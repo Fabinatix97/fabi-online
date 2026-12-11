@@ -10,7 +10,7 @@ tags:
   - 'note-taking-app'
   - 'obsidian'
   - 'pkm'
-coverImage: '/img/blog/desk-setup-comparison.jpg'
+coverImage: './img/desk-setup-comparison.jpg'
 ---
 
 Do you regularly write things down? Thoughts, ideas, or something you've

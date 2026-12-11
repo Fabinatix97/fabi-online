@@ -9,7 +9,7 @@ tags:
   - 'operating systems'
   - 'windows'
   - 'wsl'
-coverImage: '/img/blog/penguin-above-the-sea-of-fog.png'
+coverImage: './img/penguin-above-the-sea-of-fog.png'
 ---
 
 It's been almost exactly a year since I installed Linux on my laptop. Until then,
