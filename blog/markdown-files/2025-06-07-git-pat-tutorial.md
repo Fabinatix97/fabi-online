@@ -31,9 +31,7 @@ platforms. Both make it quick and easy to generate personal access tokens.
 
 > If you already know how to create PATs, feel free to skip this section.
 
-::HeadingWithIcon{icon="mdi:gitlab" level="3"}
-GitLab
-::
+### GitLab
 
 1. Click your profile picture and choose **Edit profile**.
 2. Click **Access tokens** in the left-hand sidebar.
@@ -49,7 +47,7 @@ GitLab
 For more detailed information, see [the GitLab
 documentation](https://docs.gitlab.com/user/profile/personal_access_tokens/).
 
-::HeadingWithIcon{icon="mdi:github" level="3"} GitHub ::
+### GitHub
 
 1. Click your profile picture and choose **Settings**.
 2. Click **Developer settings** in the left-hand sidebar.
