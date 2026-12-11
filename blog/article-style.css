@@ -88,6 +88,7 @@ code {
 }
 pre {
     margin: 1em 0;
+    padding: 1em;
     overflow: auto;
 }
 pre code {
@@ -97,7 +98,8 @@ pre code {
 }
 .sourceCode {
     background-color: transparent;
-    overflow: visible;
+    border-radius: 1em;
+    overflow: auto;
 }
 hr {
     border: none;
