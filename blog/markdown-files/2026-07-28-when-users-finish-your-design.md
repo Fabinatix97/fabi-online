@@ -9,7 +9,7 @@ tags:
   - 'design'
   - 'ux'
   - 'public-sector'
-coverImage: '/img/blog/irritating-sign.jpg'
+coverImage: './img/irritating-sign.jpg'
 ---
 
 A few weeks ago, YouTube recommended a video that I haven't been able to stop

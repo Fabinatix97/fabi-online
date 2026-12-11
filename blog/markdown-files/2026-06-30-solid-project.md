@@ -11,7 +11,7 @@ tags:
   - 'ownership'
   - 'decentralization'
   - 'privacy'
-coverImage: '/img/blog/internet-cafe.jpg'
+coverImage: './img/internet-cafe.jpg'
 ---
 
 I just finished reading _This Is for Everyone_ by Tim Berners-Lee — the book in

@@ -10,7 +10,7 @@ tags:
   - 'productivity'
   - 'tools'
   - 'mastery'
-coverImage: '/img/blog/fzf-favorites.jpeg'
+coverImage: './img/fzf-favorites.jpeg'
 ---
 
 Has this ever happened to you? At some point in the past, you ran into a

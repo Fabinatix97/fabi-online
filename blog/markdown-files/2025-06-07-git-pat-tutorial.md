@@ -11,7 +11,7 @@ tags:
   - 'security'
   - 'development'
   - 'best-practice'
-coverImage: '/img/blog/git-credential-manager.jpg'
+coverImage: './img/git-credential-manager.jpg'
 ---
 
 Personal access tokens are a pain point for many developers. They're often

@@ -11,7 +11,7 @@ tags:
   - 'tools'
   - 'mastery'
   - 'vim'
-coverImage: '/img/blog/clippy.png'
+coverImage: './img/clippy.png'
 ---
 
 Let me start by saying this isn't a story about Vim. It's not a story about niche

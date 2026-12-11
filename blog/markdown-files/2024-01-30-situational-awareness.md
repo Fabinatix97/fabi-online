@@ -7,7 +7,7 @@ tags:
   - 'crm'
   - 'aviation'
   - 'situational-awareness'
-coverImage: '/img/blog/cockpit-windshield.jpg'
+coverImage: './img/cockpit-windshield.jpg'
 ---
 
 Imagine you're behind the wheel of your car. The familiar road rolls by as your

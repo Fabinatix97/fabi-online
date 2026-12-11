@@ -10,7 +10,7 @@ tags:
   - 'productivity'
   - 'tools'
   - 'mastery'
-coverImage: '/img/blog/neovim-home.jpg'
+coverImage: './img/neovim-home.jpg'
 ---
 
 I've been exploring Vim for about a year now. It all started with an internal
