@@ -1,156 +1,42 @@
-name: Build and deploy
+name: build and deploy
+
 permissions:
   contents: read
-  pull-requests: write
 
 on:
-  push:
-    branches: [main]
   pull_request:
-    types: [opened, synchronize, reopened]
-  workflow_dispatch:
-    inputs:
-      MANUAL_COMMIT_REF:
-        description: "The SHA of the commit to get the diff for"
-        required: true
-        default: ""
-      MANUAL_BASE_REF:
-        description: "Optional base commit SHA to compare against"
-        required: false
-        default: ""
-
-concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  push:
+    branches:
+      - "main"
 
 jobs:
-  todo-to-issue:
-    name: Run TODO to Issue
-    if: github.ref == 'refs/heads/main'
+  build-and-deploy:
+    name: Build and Deploy
     runs-on: ubuntu-26.04
-    permissions:
-      contents: write
-      issues: write
-      pull-requests: write
     steps:
-      - uses: actions/checkout@v7
-      - name: TODO to Issue
-        uses: alstr/todo-to-issue-action@37bb7b56e58569ef273b60678048030a7f0c261a
-        with:
-          AUTO_ASSIGN: true
-          CLOSE_ISSUES: true
-          INSERT_ISSUE_URLS: true
-      - name: Set Git user
+      - name: Checkout repository
+        uses: actions/checkout@v7
+      - name: Install Pandoc
         run: |
-          git config --global user.name "github-actions[bot]"
-          git config --global user.email "github-actions[bot]@users.noreply.github.com"
-      - name: Commit and Push Changes
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends pandoc
+          pandoc --version
+      - name: List directory contents before generation
+        run: ls -alh blog
+      - name: Generate HTML files with pandoc
+        run: ./build.sh
+      - name: List directory contents after generation
+        run: ls -alh blog
+      - name: Remove unnecessary files
+        shell: bash
         run: |
-          git add -A
-          if [[ `git status --porcelain` ]]; then
-            git commit -m "Automatically added GitHub issue links to TODOs"
-            git push origin main
-          else
-            echo "No changes to commit"
-          fi
-
-  lint:
-    name: Lint
-    runs-on: ubuntu-26.04
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v7
-      - name: Use Node.js
-        uses: actions/setup-node@v7
-        with:
-          node-version: '26'
-      - name: Install dependencies
-        run: npm ci
-      - name: Run linting
-        run: npm run lint
-
-  type-check:
-    name: TypeScript Check
-    runs-on: ubuntu-26.04
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v7
-      - name: Use Node.js
-        uses: actions/setup-node@v7
-        with:
-          node-version: '26'
-      - name: Install dependencies
-        run: npm ci
-      - name: Run Nuxt typecheck
-        run: npm run typecheck
-
-  unit-tests:
-    name: Run Unit Tests
-    runs-on: ubuntu-26.04
-    needs: [lint, type-check] 
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v7
-      - name: Use Node.js
-        uses: actions/setup-node@v7
-        with:
-          node-version: '26'
-      - name: Install dependencies
-        run: npm ci
-      - name: Run unit tests with Vitest and generate coverage
-        run: npx vitest run --coverage.enabled true --coverage.reporter lcov
-      - name: Upload coverage report
-        uses: actions/upload-artifact@v7
-        with:
-          name: coverage-report
-          path: coverage/lcov.info
-
-  build:
-    name: Build
-    if: github.event_name != 'pull_request'
-    runs-on: ubuntu-26.04
-    needs: unit-tests
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v7
-      - name: Use Node.js
-        uses: actions/setup-node@v7
-        with:
-          node-version: '26'
-      - name: Cache node modules
-        uses: actions/cache@v6
-        with:
-          path: ~/.npm
-          key: ${{ runner.os }}-node-${{ hashFiles('**/package-lock.json') }}
-          restore-keys: |
-            ${{ runner.os }}-node-
-      - name: Install dependencies
-        run: npm ci
-      - name: Build dependencies
-        run: npx nuxi generate
-      - name: List directory contents
-        run: ls -alh
-      - name: Archive production artifact
-        uses: actions/upload-artifact@main
-        with:
-          name: dist
-          path: .output/public
-
-  deploy:
-    name: Deploy
-    if: github.event_name != 'pull_request'
-    runs-on: ubuntu-26.04
-    needs: build
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v7
-      - name: Download artifact
-        uses: actions/download-artifact@v8
-        with:
-          name: dist
-          path: dist
-      - name: List directory contents
-        run: ls -alh
+          rm \
+            ./blog/*.md \
+            ./blog/*.lua \
+            build.sh \
+            README.md
+      - name: List directory contents after clean-up
+        run: ls -alh blog
       - name: Synch files to hosting
         uses: SamKirkland/FTP-Deploy-Action@110f9186c050f71550953127052e77650219c287
         with:
@@ -159,8 +45,6 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           port: 21
           protocol: ftps
-          local-dir: dist/
+          local-dir: ./
           server-dir: /htdocs/fabi-online/
           security: loose
-          exclude: |
-            __nuxt_content/blog/sql_dump
