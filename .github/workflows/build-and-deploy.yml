@@ -21,12 +21,8 @@ jobs:
           sudo apt-get update
           sudo apt-get install --yes --no-install-recommends pandoc
           pandoc --version
-      - name: List directory contents before generation
-        run: ls -alh blog
       - name: Generate HTML files with pandoc
         run: ./build.sh
-      - name: List directory contents after generation
-        run: ls -alh blog
       - name: Remove unnecessary files
         shell: bash
         run: |
@@ -35,8 +31,6 @@ jobs:
             ./blog/*.lua \
             build.sh \
             README.md
-      - name: List directory contents after clean-up
-        run: ls -alh blog
       - name: Synch files to hosting
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: SamKirkland/FTP-Deploy-Action@110f9186c050f71550953127052e77650219c287
