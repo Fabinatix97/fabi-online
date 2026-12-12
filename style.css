@@ -1,13 +1,36 @@
-body {
+html {
     background-color: #282828;
     color: white;
     font-family: "Lucida Console", "Courier New", monospace;
+    scrollbar-gutter: stable;
 }
-
+body {
+    margin: 0 auto;
+    max-width: 36em;
+    padding-left: 50px;
+    padding-right: 50px;
+    padding-top: 50px;
+    padding-bottom: 50px;
+    hyphens: auto;
+    overflow-wrap: break-word;
+    text-rendering: optimizeLegibility;
+    font-kerning: normal;
+}
+@media (max-width: 600px) {
+    body {
+        font-size: 0.9rem;
+        padding: 12px;
+    }
+    h1 {
+        font-size: 1.8em;
+    }
+}
+p {
+    margin: 1em 0;
+}
 a {
     color: #BB9AF7;
 }
-
 footer {
     margin-top: 5rem;
     text-align: center;
