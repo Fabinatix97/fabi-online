@@ -23,12 +23,15 @@ jobs:
           pandoc --version
       - name: Generate HTML files with pandoc
         run: ./build.sh
+      - name: Generate RSS feed
+        run: python3 generate-rss.py
       - name: Remove unnecessary files
         shell: bash
         run: |
           rm \
             ./blog/*.md \
             ./blog/*.lua \
+            generate-rss.py \
             build.sh \
             README.md
       - name: Synch files to hosting
