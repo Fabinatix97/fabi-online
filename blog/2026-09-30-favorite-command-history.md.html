@@ -111,7 +111,7 @@ you recently reinstalled your system and all your old commands are
 gone.</p>
 <p>That ends now. In this article, I’ll show you how to make sure you
 never lose a useful command again.</p>
-<h2 id="fuzzy-finder">Fuzzy finder</h2>
+<h2 id="fuzzy-finder"><a href="#fuzzy-finder">Fuzzy finder</a></h2>
 <p>Before we begin, I recommend installing a fuzzy finder for the
 command line. It makes it much easier to search through your past
 commands, especially when you only have a fuzzy recollection of the one
@@ -138,7 +138,8 @@ something like this:</p>
 alt="fzf in action" />
 <figcaption aria-hidden="true">fzf in action</figcaption>
 </figure>
-<h2 id="save-your-favorites">Save your favorites</h2>
+<h2 id="save-your-favorites"><a href="#save-your-favorites">Save your
+favorites</a></h2>
 <p>Now create a new file in your home directory to act as a kind of
 bookmark list for your commands. I’ll call it
 <code>~/.bash_favorites</code>. Whenever you come across a command that
@@ -157,8 +158,9 @@ searches the current directory recursively for <code>ERROR</code> or
 prints filenames and line numbers. That way, you’ll still understand
 what the command does and why it uses each option when you come back to
 it later.</p>
-<h2 id="combine-history-and-favorites">Combine history and
-favorites</h2>
+<h2 id="combine-history-and-favorites"><a
+href="#combine-history-and-favorites">Combine history and
+favorites</a></h2>
 <p>Now it’s time to make your carefully chosen commands easy to find.
 Add the following below the first <code>eval</code> statement in your
 <code>~/.bashrc</code>:</p>
@@ -188,8 +190,9 @@ deduplicates entries across both sources. Then it passes the list to
 history and your favorites with the fuzzy finder (don’t forget to source
 your <code>.bashrc</code>). You should now see the <code>grep</code>
 command from our example among the <code>fzf</code> suggestions.</p>
-<h2 id="configure-your-history-properly">Configure your history
-properly</h2>
+<h2 id="configure-your-history-properly"><a
+href="#configure-your-history-properly">Configure your history
+properly</a></h2>
 <p>Before I forget, check how your command history is configured. It’s
 often limited to 1,000 or even just 500 entries by default. Back when
 Linux was new, storage was limited, so command history was kept small,
@@ -201,7 +204,8 @@ class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="va">HISTSIZE</span><span class="op">=</span>5000</span></code></pre></div>
 <p>The <code>erasedups</code> setting prevents commands that are already
 in your history from being saved again.</p>
-<h2 id="keep-it-in-a-git-repository">Keep it in a Git repository</h2>
+<h2 id="keep-it-in-a-git-repository"><a
+href="#keep-it-in-a-git-repository">Keep it in a Git repository</a></h2>
 <p>You might be wondering: why not just increase the history limit to a
 million? The main reason is that your history is fragile. If your
 operating system suddenly fails and your files become inaccessible or
@@ -233,7 +237,7 @@ choice (for example, with <code>git remote add origin ...</code> and
 commands in <code>~/.bash_favorites</code> are, you should use a private
 repository: shell commands can contain passwords, tokens, or other
 confidential information.</p>
-<h2 id="tldr">tl;dr</h2>
+<h2 id="tldr"><a href="#tldr">tl;dr</a></h2>
 <p><code>fzf</code> turns your shell history into a convenient,
 searchable command library. You can also save especially useful
 commands, with short comments, in <code>~/.bash_favorites</code> and

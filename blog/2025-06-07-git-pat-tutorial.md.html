@@ -111,7 +111,8 @@ are a safer, more flexible alternative to passwords.</p>
 <p>The good news is that setting them up doesn’t have to be complicated!
 In this guide, I’ll show you how to configure and manage Git personal
 access tokens (PATs) securely and efficiently, without the headache.</p>
-<h2 id="creating-a-token">Creating a token</h2>
+<h2 id="creating-a-token"><a href="#creating-a-token">Creating a
+token</a></h2>
 <p>This guide focuses on GitLab and GitHub, the two most popular Git
 hosting platforms. Both make it quick and easy to generate personal
 access tokens.</p>
@@ -119,7 +120,7 @@ access tokens.</p>
 <p>If you already know how to create PATs, feel free to skip this
 section.</p>
 </blockquote>
-<h3 id="gitlab">GitLab</h3>
+<h3 id="gitlab"><a href="#gitlab">GitLab</a></h3>
 <ol type="1">
 <li>Click your profile picture and choose <strong>Edit
 profile</strong>.</li>
@@ -137,7 +138,7 @@ token somewhere secure, such as a password manager.</li>
 <p>For more detailed information, see <a
 href="https://docs.gitlab.com/user/profile/personal_access_tokens/">the
 GitLab documentation</a>.</p>
-<h3 id="github">GitHub</h3>
+<h3 id="github"><a href="#github">GitHub</a></h3>
 <ol type="1">
 <li>Click your profile picture and choose
 <strong>Settings</strong>.</li>
@@ -167,7 +168,8 @@ the following settings should be enough:
 <p>For more detailed information, see <a
 href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens">GitHub’s
 documentation</a>.</p>
-<h2 id="what-not-to-do">What not to do</h2>
+<h2 id="what-not-to-do"><a href="#what-not-to-do">What not to
+do</a></h2>
 <p>Now that the preliminaries are out of the way, let’s use the token
 for local development. Many documentation pages and discussion threads
 recommend doing something like this:</p>
@@ -202,7 +204,7 @@ Keyring).</li>
 </ul>
 <p>Here’s what you need to know and how to set up GCM for your
 system.</p>
-<h2 id="windows">Windows</h2>
+<h2 id="windows"><a href="#windows">Windows</a></h2>
 <p>Open Git Bash and run the following commands one after the other:</p>
 <div class="sourceCode" id="cb3"><pre
 class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config <span class="at">--global</span> credential.helper manager</span>
@@ -220,7 +222,7 @@ example, with <code>git push</code> or <code>git pull</code>), Windows
 Credential Manager will display a login window where you can enter your
 credentials. They’ll then be stored securely and used automatically next
 time, so you only need to enter them once.</p>
-<h2 id="wsl">WSL</h2>
+<h2 id="wsl"><a href="#wsl">WSL</a></h2>
 <p>The process is very similar in WSL. The only difference is that you
 need to specify the full path to the GCM executable as the
 <code>credential.helper</code>. Open your WSL terminal and run these
@@ -228,7 +230,7 @@ commands one after the other:</p>
 <div class="sourceCode" id="cb4"><pre
 class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config <span class="at">--global</span> credential.helper <span class="st">&quot;/mnt/c/Program\ Files/Git/mingw64/bin/git-credential-manager.exe&quot;</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config <span class="at">--global</span> credential.useHttpPath true</span></code></pre></div>
-<h2 id="linux">Linux</h2>
+<h2 id="linux"><a href="#linux">Linux</a></h2>
 <p>First, download the <a
 href="https://github.com/git-ecosystem/git-credential-manager/releases/latest">latest
 Git Credential Manager tarball</a> from the official GitHub repository
@@ -267,7 +269,7 @@ opens a login dialog for the remote repository. You can enter a username
 and password or an access token.
 </figcaption>
 </figure>
-<h2 id="conclusion">Conclusion</h2>
+<h2 id="conclusion"><a href="#conclusion">Conclusion</a></h2>
 <p>As you can see, using Git access tokens securely isn’t complicated.
 Git Credential Manager lets you store and manage your tokens without
 leaving them in plain text in configuration files or shell history. That
