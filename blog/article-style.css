@@ -4,7 +4,7 @@
 html {
     background-color: #282828;
     color: white;
-    font-family: "Lucida Console", "Courier New", monospace;
+    font-family: "SF Mono", "Roboto Mono", "Cascadia Mono", "Liberation Mono", monospace;
     scrollbar-gutter: stable;
 }
 body {
@@ -21,7 +21,7 @@ body {
 }
 @media (max-width: 600px) {
     body {
-        font-size: 0.9em;
+        font-size: 1.1em;
         padding: 12px;
     }
     h1 {
