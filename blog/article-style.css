@@ -5,6 +5,7 @@ html {
     background-color: #282828;
     color: white;
     font-family: "Lucida Console", "Courier New", monospace;
+    scrollbar-gutter: stable;
 }
 body {
     margin: 0 auto;
